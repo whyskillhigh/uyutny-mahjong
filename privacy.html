@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Политика конфиденциальности — Уютный Маджонг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(180deg, rgba(13,26,18,0.88), rgba(13,26,18,0.96)), url('bg.jpg') center/cover fixed no-repeat;
+            color: #e6efe9; min-height: 100vh; padding: 20px 14px 40px;
+            display: flex; justify-content: center; align-items: flex-start;
+        }
+        .legal-card {
+            width: 100%; max-width: 680px; background: rgba(20, 34, 25, 0.94);
+            border: 2px solid rgba(255, 209, 102, 0.45); border-radius: 22px;
+            overflow: hidden; box-shadow: 0 18px 46px rgba(0,0,0,0.65);
+        }
+        .legal-header {
+            background: rgba(13, 24, 17, 0.92); padding: 16px 20px;
+            border-bottom: 2px solid rgba(255, 209, 102, 0.35);
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        h1 { font-size: 20px; font-weight: 900; color: #ffd166; }
+        .back-btn {
+            text-decoration: none; background: linear-gradient(180deg, #ffd166, #e59835);
+            color: #3b2200; font-weight: 900; font-size: 14px; padding: 8px 14px; border-radius: 12px;
+        }
+        .legal-body { padding: 20px 22px 26px; font-size: 15.5px; line-height: 1.62; }
+        .meta { font-size: 13px; color: #9fc0af; margin-bottom: 14px; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 10px; font-weight: 700; }
+        h2 { font-size: 17px; color: #ffd166; margin: 16px 0 8px; }
+        p, li { color: #d7e5dd; font-weight: 700; margin-bottom: 8px; }
+        ul { margin-left: 20px; margin-bottom: 10px; }
+        .legal-nav { margin-top: 20px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.2); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .alt-link { color: #80cbc4; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <main class="legal-card">
+        <header class="legal-header">
+            <h1>Политика конфиденциальности</h1>
+            <a href="index.html" class="back-btn">← Вернуться в игру</a>
+        </header>
+        <div class="legal-body">
+            <div class="meta">Игра «Уютный Дзен: Маджонг» • Версия 2.0 • Обновлено: 2026</div>
+            <p>Настоящая Политика конфиденциальности описывает порядок работы с игровыми данными в приложении «Уютный Дзен: Маджонг» на платформах VK Games, Одноклассники и в браузере.</p>
+            <h2>1. Персональные данные не собираются</h2>
+            <p>Игра не запрашивает, не хранит и не передаёт третьим лицам ваши контактные или платёжные данные.</p>
+            <h2>2. Сохранение прогресса</h2>
+            <ul>
+                <li><b>Локальное хранилище (localStorage):</b> на вашем устройстве сохраняются открытый уровень карты, заработанные звёзды и настройки звука.</li>
+                <li><b>Облачное хранилище площадки:</b> внутри ВКонтакте и Одноклассников прогресс дополнительно синхронизируется через официальный метод <code>VKWebAppStorageSet</code> и <code>VKWebAppStorageGet</code>.</li>
+            </ul>
+            <h2>3. Реклама</h2>
+            <p>Вознаграждаемые видео и редкие межстраничные паузы отображаются исключительно средствами официального SDK площадки (<code>@vkontakte/vk-bridge</code>). Сторонние рекламные скрипты и внешние ссылки в игре отсутствуют.</p>
+            <div class="legal-nav">
+                <a href="terms.html" class="alt-link">Пользовательское соглашение</a>
+                <a href="index.html" class="back-btn">Играть дальше</a>
+            </div>
+        </div>
+    </main>
+    <script>
+        document.querySelectorAll('.back-btn').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                try {
+                    if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                        e.preventDefault();
+                        window.history.back();
+                    }
+                } catch (_) {}
+            });
+        });
+    </script>
+</body>
+</html>
